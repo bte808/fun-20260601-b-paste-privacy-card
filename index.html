@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Paste Privacy Card scans text locally for secrets, personal data, local paths, and internal URLs before you share it."
+    >
+    <meta property="og:title" content="Paste Privacy Card">
+    <meta
+      property="og:description"
+      content="A local-first pre-share scanner that turns risky pasted text into a safer draft and a checklist."
+    >
+    <meta property="og:image" content="docs/demo.png">
+    <title>Paste Privacy Card</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Local-first share prep</p>
+        <h1>Paste Privacy Card</h1>
+      </div>
+      <div class="topbar__meta" aria-label="App guarantees">
+        <span>Runs in browser</span>
+        <span>No upload</span>
+        <span>No login</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="workspace" aria-label="Privacy scanner">
+        <div class="editor-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Paste draft</h2>
+              <p>Scan text before sending it to AI tools, tickets, chats, or public issues.</p>
+            </div>
+            <button class="ghost-button" type="button" data-testid="load-sample">Load sample</button>
+          </div>
+
+          <label class="input-label" for="sourceText">Text to check</label>
+          <textarea
+            id="sourceText"
+            data-testid="source-text"
+            spellcheck="false"
+            placeholder="Paste logs, prompts, issue text, or handoff notes here."
+          ></textarea>
+
+          <div class="toolbar" aria-label="Scan options">
+            <button class="primary-button" type="button" data-testid="scan-button">Scan draft</button>
+            <label class="check-option">
+              <input type="checkbox" data-testid="include-labels" checked>
+              <span>Label replacements</span>
+            </label>
+            <label class="check-option">
+              <input type="checkbox" data-testid="keep-email-domain">
+              <span>Keep email domains</span>
+            </label>
+            <button class="ghost-button" type="button" data-testid="reset-button">Reset</button>
+          </div>
+        </div>
+
+        <aside class="result-panel" aria-label="Scan results">
+          <div class="score-grid">
+            <div class="metric">
+              <span>Risk</span>
+              <strong data-testid="risk-label">-</strong>
+            </div>
+            <div class="metric">
+              <span>Findings</span>
+              <strong data-testid="finding-count">0</strong>
+            </div>
+            <div class="metric">
+              <span>Types</span>
+              <strong data-testid="type-count">0</strong>
+            </div>
+          </div>
+
+          <div class="risk-meter" aria-hidden="true">
+            <span data-testid="risk-meter-bar"></span>
+          </div>
+
+          <div class="result-actions">
+            <button class="primary-button" type="button" data-testid="copy-safe">Copy safe draft</button>
+            <button class="ghost-button" type="button" data-testid="download-report">Download report</button>
+          </div>
+
+          <p class="status" data-testid="status" aria-live="polite">Ready to scan the sample.</p>
+          <div class="findings-list" data-testid="findings-list" aria-label="Detected sensitive items"></div>
+        </aside>
+      </section>
+
+      <section class="output-grid" aria-label="Safe output and checklist">
+        <div class="output-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Safe draft</h2>
+              <p>Copy this version after reviewing each replacement.</p>
+            </div>
+          </div>
+          <textarea
+            id="safeText"
+            data-testid="safe-text"
+            spellcheck="false"
+            readonly
+            placeholder="Your redacted version will appear here."
+          ></textarea>
+        </div>
+
+        <div class="checklist-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Share checklist</h2>
+              <p>A compact Markdown report for PRs, issue comments, or handoffs.</p>
+            </div>
+          </div>
+          <textarea
+            id="reportText"
+            data-testid="report-text"
+            spellcheck="false"
+            readonly
+            placeholder="Scan results and next steps will appear here."
+          ></textarea>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

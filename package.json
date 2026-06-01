@@ -1,0 +1,23 @@
+{
+  "name": "fun-20260601-b-paste-privacy-card",
+  "version": "0.1.0",
+  "description": "Local-first paste privacy scanner and redaction card.",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "test": "node tests/core.test.mjs && npm run check",
+    "check": "node scripts/check.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "validate": "npm test && npm run verify:browser",
+    "serve": "python3 -m http.server 5181"
+  },
+  "keywords": [
+    "privacy",
+    "redaction",
+    "local-first",
+    "secret-scanner",
+    "productivity",
+    "static-site"
+  ],
+  "license": "MIT"
+}
